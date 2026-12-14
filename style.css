@@ -1,0 +1,22 @@
+body {
+  margin: auto;
+  padding: 5vw 7vw;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: #f7f4ed;
+  color: #192923;
+  font: 1.15rem/1.5 system-ui, sans-serif;
+}
+main { align-self: center; padding-block: 4rem; }
+h1 {
+  margin: 0;
+  font: normal min(16vw, 12rem)/.93 Georgia, serif;
+  letter-spacing: -.065em;
+}
+span { color: #d84a20; }
+p { max-width: 33ch; margin: 2rem 0 0; }
+header, footer { font: 1rem monospace; }
+footer { border-top: 1px solid; padding-top: 1rem; }

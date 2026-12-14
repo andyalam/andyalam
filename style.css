@@ -1,58 +1,80 @@
-:root {
-  color-scheme: light dark;
-  --accent: #b53008;
-  background: #faf9f6;
-  color: #1e1e1c;
+body {
+  margin: 0;
+  background: white;
+  color: #202020;
   font-family: "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --accent: #ff8358;
-    background: #181817;
-    color: #faf9f6;
-  }
-}
-
-body {
-  margin: 0;
+main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
+  padding: 7vw;
+  box-sizing: border-box;
 }
 
-main { width: min(86vw, 48rem); }
-img { display: block; }
 h1 {
-  margin: .38em 0 .25em -.045em;
-  font-size: clamp(2rem, 10.5vw, 5.95rem);
+  margin: 0;
+  font-size: clamp(1.5rem, 4.3vw, 3.5rem);
   font-weight: 500;
-  letter-spacing: -.065em;
-  line-height: 1;
-  overflow-wrap: anywhere;
+  line-height: .97;
+  letter-spacing: -.068em;
 }
 
-nav { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+nav {
+  display: flex;
+  gap: 2em;
+  margin-top: 1vw;
+  font-size: clamp(.75rem, 1.2vw, .8125rem);
+  color: #565656;
+}
+
 a {
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
-  min-height: 48px;
-  font-size: 1.125rem;
   color: inherit;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
-}
-span { color: var(--accent); }
-a:is(:hover, :focus-visible) { color: var(--accent); }
-a:focus-visible { outline: 2px solid; outline-offset: 4px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  span { transition: transform 180ms ease-out; }
-  a:is(:hover, :focus-visible) span { transform: translate(3px, -3px); }
+  gap: .4em;
 }
 
-@media (max-width: 36rem) {
-  h1 { font-size: 15vw; }
-  img { width: 42px; height: auto; }
+a:hover, a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.contour {
+  position: absolute;
+  left: 87%;
+  top: 49%;
+  z-index: -1;
+  color: #aaa;
+  opacity: .76;
+  pointer-events: none;
+}
+
+.contour i {
+  position: absolute;
+  width: 34vw;
+  height: 63vw;
+  border: 1px solid;
+  border-radius: 54% 46% 65% 35%;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .contour i { transition: rotate 900ms ease; }
+  main:hover .contour i { rotate: 8deg; }
+  a span { transition: transform .2s; }
+  a:hover span { transform: translate(2px, -2px); }
+}
+
+@media (max-width: 540px) and (orientation: portrait) {
+  main { justify-content: flex-end; padding-bottom: 14vw; }
+  .contour { top: 21%; left: 68%; }
+  h1 { font-size: 7.6vw; }
 }

@@ -1,21 +1,1432 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Andy Alameddine</title>
-  <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./style.css?v=white-contour">
-</head>
-<body>
-  <main>
-    <div class="contour" aria-hidden="true"></div>
-    <h1>Andy<br>Alameddine</h1>
-    <nav aria-label="Contact">
-      <a href="mailto:andyalam9@gmail.com">Email<span aria-hidden="true">↗</span></a>
-      <a href="https://www.linkedin.com/in/andy-alam-19664412a">LinkedIn<span aria-hidden="true">↗</span></a>
-    </nav>
-  </main>
-  <script src="./contour.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andy Alameddine · Software Engineer</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css?v=studio17" />
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <div class="contour" aria-hidden="true"></div>
+        <h1>Andy<br />Alameddine</h1>
+        <nav aria-label="Contact">
+          <a href="https://github.com/andyalam">GitHub<span aria-hidden="true">↗</span></a>
+          <a href="mailto:andyalam9@gmail.com">Email<span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/andy-alam-19664412a"
+            >LinkedIn<span aria-hidden="true">↗</span></a
+          >
+        </nav>
+        <a class="jump" href="#projectStart">Explore TakeGrove <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <section id="takegrove" aria-labelledby="project">
+        <div class="book">
+          <div class="mast" id="projectStart">
+            <small>Selected work &nbsp; / &nbsp; Independent project</small>
+            <nav aria-label="TakeGrove">
+              <a href="#workloads">Rendering</a><a href="#systems">Architecture</a
+              ><a href="#decisions">Evolution</a><a href="#evidence">Evidence</a>
+            </nav>
+          </div>
+          <div class="feature" id="engine">
+            <div class="lead">
+              <span class="wordmark"
+                ><svg
+                  viewBox="0 0 44 32"
+                  width="42"
+                  height="30"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 14v5M9 8v16M15 4v24M21 11v10M27 6v20M33 10v12M39 14v5" />
+                </svg>
+                Browser audio studio</span
+              >
+              <h2 id="project">TakeGrove</h2>
+              <p class="subline">From offline recorder to 12-track studio.</p>
+              <p>
+                I built a browser studio where creators can record offline, edit with a collaborator and
+                publish a podcast. I designed the engine to recover interrupted takes, keep edits
+                sample-accurate and detect conflicting saves.
+              </p>
+              <div class="heroLinks">
+                <a href="https://takegrove.com/welcome">Open TakeGrove ↗</a
+                ><a href="#workloads">Explore rendering ↓</a>
+              </div>
+              <small>Early pilot · Paid memberships in testing</small>
+            </div>
+            <div class="studio">
+              <div class="mountain">
+                <div class="mixer">
+                  <div class="band"><strong>Before sunrise</strong><small>STUDIO / 01</small></div>
+                  <div class="switch" role="group" aria-label="Narration take">
+                    <button aria-pressed="true" id="raw">Original</button
+                    ><button aria-pressed="false" id="clean">Clear Voice + trim</button>
+                  </div>
+                  <div class="ruler" aria-hidden="true">
+                    <span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span
+                    ><span>5s</span>
+                  </div>
+                  <div class="stems">
+                    <div>
+                      <button id="narrator" aria-pressed="true" title="Toggle narration">
+                        Narration</button
+                      ><canvas id="speech" aria-label="Voice waveform"></canvas>
+                    </div>
+                    <div>
+                      <button id="nature" aria-pressed="true" title="Toggle ambience">Ambience</button
+                      ><canvas id="bed" aria-label="Ambience waveform"></canvas>
+                    </div>
+                    <div><span>Output</span><canvas id="sum" aria-label="Mixed waveform"></canvas></div>
+                  </div>
+                  <input
+                    type="range"
+                    id="seek"
+                    aria-label="Seek in mix"
+                    min="0"
+                    max="5.08"
+                    step=".01"
+                    value="0"
+                  /><label class="gain" for="gain"
+                    >Ambience <input type="range" id="gain" min="0" max="100" value="38" /><output
+                      id="volume"
+                      >38%</output
+                    ></label
+                  >
+                  <details class="splice">
+                    <summary>Edit the narration<span id="activeEdit"></span></summary>
+                    <label
+                      >Start frame<input
+                        type="range"
+                        id="inFrame"
+                        min="0"
+                        max="88200"
+                        value="66150"
+                      /><output id="startNum">66150</output></label
+                    >
+                    <label
+                      >End frame<input
+                        type="range"
+                        id="outFrame"
+                        min="110250"
+                        max="176400"
+                        value="132300"
+                      /><output id="endNum">132300</output></label
+                    >
+                    <label
+                      >Midpoint gain<input type="range" id="dip" min="0" max="100" value="100" /><output
+                        id="dipNum"
+                        >100%</output
+                      ></label
+                    >
+                    <div class="band">
+                      <button id="splice" aria-pressed="false">Cut range</button
+                      ><button id="audition" disabled>Play from edit</button
+                      ><button id="undoEdit">Reset</button>
+                    </div>
+                    <p id="editInfo" aria-live="polite">
+                      1.50 s selected. Lower the midpoint gain or cut the range.
+                    </p>
+                  </details>
+                  <div class="transport">
+                    <button id="playMix" disabled>Loading…</button
+                    ><output aria-live="off" id="clock">0.00 / 5.09 s</output>
+                  </div>
+                  <div id="meter" role="status"></div>
+                </div>
+              </div>
+
+              <p class="caption">
+                <b>Live mixer</b> · Play the mix, then open Edit the narration to cut or fade a phrase.
+                Studio’s mixer runs locally on preprocessed takes.
+              </p>
+            </div>
+          </div>
+          <div class="stack">
+            <span>TypeScript</span><span>Web Audio</span><span>IndexedDB</span><span>Next.js</span
+            ><span>Express</span><span>PostgreSQL</span><span>AWS CDK</span>
+          </div>
+          <section id="workloads" aria-labelledby="longTitle">
+            <div class="renderCard">
+              <div class="windowArt">
+                <small>Audio engine / File-backed prototype</small>
+                <h3 id="longTitle">Exporting long sessions</h3>
+                <p>
+                  I cut memory use in two steps. First I sent audio to the worker through one reusable 1
+                  MiB buffer. Then I mixed blocks and waited for each write before reusing them.
+                </p>
+                <canvas
+                  id="scope14"
+                  width="880"
+                  height="124"
+                  aria-label="Illustration of a moving block crossing a clip boundary"
+                ></canvas>
+                <div class="scrub14">
+                  <label for="block14">Block</label
+                  ><input id="block14" type="range" min="1" value="21" max="2423" /><output
+                    id="index14"
+                  ></output>
+                </div>
+              </div>
+              <div class="comparison">
+                <label for="size14">Peak renderer RSS · Chrome 159</label>
+                <select id="size14">
+                  <option>3 tracks × 5 minutes</option>
+                  <option selected>6 tracks × 10 minutes</option>
+                  <option>2 tracks × 30 minutes</option>
+                </select>
+                <div class="lane14">
+                  <span>Copy whole tracks</span><strong id="copyPeak"></strong><b id="copyTime"></b>
+                </div>
+                <div class="meter14 original17"><i></i></div>
+                <div class="lane14">
+                  <span>Reuse transfer buffer</span><strong id="mem14">833.5 MiB</strong
+                  ><b id="fast14"></b>
+                </div>
+                <div class="meter14 middle17"><i></i></div>
+                <div class="lane14">
+                  <span>Mix in blocks</span><strong id="mem15">433.8 MiB</strong><b id="slow14"></b>
+                </div>
+                <div class="meter14 tiny14"><i></i></div>
+                <p id="trade14" aria-live="polite"></p>
+                <small id="runInfo">Median · 3 exports per path</small>
+              </div>
+            </div>
+            <div class="exportDesk">
+              <div class="fileTools">
+                <strong>Export the <a href="#engine">live mix ↑</a></strong>
+                <select id="windowSize" aria-label="Frames per export block">
+                  <option value="4096">4,096 frames</option>
+                  <option value="16384">16,384 frames</option>
+                  <option value="32768" selected>32,768 frames</option>
+                  <option value="65536">65,536 frames</option>
+                </select>
+                <select id="sinkDelay" aria-label="Destination speed">
+                  <option value="0">Normal writes</option>
+                  <option value="180" selected>Slow writes</option>
+                </select>
+                <button id="bounce" disabled>Export WAV</button
+                ><button id="cancelExport" hidden>Cancel</button>
+                <a id="wavLink" hidden download="before-sunrise.wav">Save WAV ↓</a>
+              </div>
+              <progress id="writeMeter" max="1" value="0" aria-label="Audio written"></progress>
+              <div class="fileInfo">
+                <span id="poolLabel"></span
+                ><output id="fileStatus" aria-live="polite">5.09 s snapshot · Local files only</output>
+              </div>
+            </div>
+            <details hidden id="legacyExports">
+              <summary>Review older local exports</summary>
+              <p>
+                These files predate tab locking. Only recognized exports over 24 hours old appear here.
+                Close older portfolio tabs and save any WAV you want to keep before removing an export.
+              </p>
+              <div id="oldJobs"></div>
+              <output id="oldNotice" role="status"></output>
+            </details>
+            <details>
+              <summary>Why six tracks ran slower · Read times and memory</summary>
+              <div class="split17">
+                <div><b>32,768 frames</b><strong>1,980 ms</strong><i></i>256 KiB · 5,082 reads</div>
+                <div><b>65,536 frames</b><strong>1,500 ms</strong><i></i>512 KiB · 2,658 reads</div>
+              </div>
+              <p>
+                <b>Which block size?</b> For this six-track offline export I’d choose 65,536 frames. It
+                cut median render time by 24% for 256 KiB more working audio memory. The demo starts at
+                32,768 to match the comparison above. Change it to see how the number of writes changes.
+              </p>
+              <p>
+                <b>The tradeoff.</b> I repeated the six-track export three times per path. The full mix
+                read six files in six calls. The windowed path made 5,082 smaller reads. Median read time
+                rose from 100 to 831 ms, while output writes took 266 and 279 ms respectively. Read time
+                accounts for most of the observed difference.
+              </p>
+              <div class="measure14">
+                <table>
+                  <caption>
+                    Six 10-minute tracks · Timings in ms
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Frames</th>
+                      <th>Reads</th>
+                      <th>Read</th>
+                      <th>Write</th>
+                      <th>Render</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Full</th>
+                      <td>6</td>
+                      <td>100</td>
+                      <td>266</td>
+                      <td>1,241</td>
+                      <td>1,837</td>
+                    </tr>
+                    <tr>
+                      <th>4,096</th>
+                      <td>38,994</td>
+                      <td>4,351</td>
+                      <td>1,701</td>
+                      <td>6,973</td>
+                      <td>7,588</td>
+                    </tr>
+                    <tr>
+                      <th>16,384</th>
+                      <td>9,924</td>
+                      <td>1,446</td>
+                      <td>464</td>
+                      <td>2,780</td>
+                      <td>3,404</td>
+                    </tr>
+                    <tr>
+                      <th>32,768</th>
+                      <td>5,082</td>
+                      <td>831</td>
+                      <td>279</td>
+                      <td>1,980</td>
+                      <td>2,583</td>
+                    </tr>
+                    <tr>
+                      <th>65,536</th>
+                      <td>2,658</td>
+                      <td>447</td>
+                      <td>181</td>
+                      <td>1,500</td>
+                      <td>2,108</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                The full mix and the two largest block sizes each had three runs. The smaller sizes had
+                one each. Render includes source reads through WAV close. Total also includes
+                preparation, worker startup, staging and temporary source cleanup.
+              </p>
+              <p>
+                <b>Why the memory numbers changed.</b> My first benchmark started after staging.
+                Including source loading and the worker copy raised six-track windowed peak memory to
+                1,038 MiB. Sending one reusable buffer reduced the median to 434 MiB. The editor still
+                holds all source PCM, so total memory grows with project size.
+              </p>
+              <p>
+                I sampled the renderer’s resident memory with macOS ps roughly every 25 ms on an Apple M1
+                Pro in fresh headless Chrome 159 sessions. Each run starts before loading the fixture and
+                ends when the finished WAV is available. Peaks include the renderer baseline and can miss
+                brief spikes. They exclude other processes, system caches, the final download and hash
+                verification.
+              </p>
+              <p>
+                The first bar shows a full mix with whole-track copies. The second changes only the
+                transfer method. The third also mixes in blocks. Bar lengths show peak resident memory.
+                Times cover source loading through WAV completion. Each track repeats the same 44.1 kHz
+                mono recording at a different offset. Clips have edge fades and one lane has gain
+                automation. Each workload produced matching SHA-256 WAV hashes across all runs.
+              </p>
+              <p>
+                <b>Try a race.</b> Start a slow export, then change the mix. The earlier revision stays
+                available until its replacement succeeds. Each job holds a Web Lock. On launch I reclaim
+                unlocked job directories and leave other tabs’ active exports alone. I check available
+                storage before staging and handle write errors separately. If the worker disappears, the
+                demo stops it after 12 seconds without progress in a visible tab. Cancellation gives the
+                worker 1.5 seconds to reply before forcing a stop.
+              </p>
+              <p>
+                <a download href="export-benchmark.zip">Download the benchmark kit ↓</a> · Includes the
+                Chrome harness, fixtures, recorded results and tests. The renderer supports mono clips
+                and replacement takes. Stereo and stateful effects still use Studio’s existing pipeline
+                outside this prototype.
+              </p>
+            </details>
+            <details>
+              <summary>Check sample accuracy and inspect the mixer benchmarks</summary>
+              <div class="verify14">
+                <button id="verify14" disabled>Check 30 seconds</button
+                ><output id="result14" aria-live="polite"
+                  >Compare every Float32 sample on this device.</output
+                >
+              </div>
+              <p>
+                In 500 seeded timelines I checked four block sizes each against Studio’s mono sumTracks
+                at 471e500. Cases cover replacement takes, varied clip boundaries, offsets, volume curves
+                and muted tracks. Silence is valid. Unsupported stereo input is rejected.
+              </p>
+              <p>
+                At 32,768 frames the reusable read and mix buffers take 192 KiB. The file exporter adds
+                64 KiB for PCM encoding. These calculated sizes exclude source files, track metadata, the
+                transfer buffer, temporary views and browser overhead.
+              </p>
+              <p>
+                The earlier in-memory experiment below used one untimed sample comparison and five
+                alternating timed runs per path. It excluded disk access, decoding and encoding. I
+                retained the full output for verification only.
+              </p>
+              <div class="measure14" id="table14"></div>
+              <p>
+                For the 30-minute case, all 79,380,000 samples matched. The windowed mix traded about 14%
+                more time in this Chrome test for smaller buffers. The download includes the separate
+                file export and in-memory tests.
+              </p>
+            </details>
+          </section>
+          <nav class="proofs" aria-label="Engineering highlights">
+            <a href="#decisions" id="captureLink"><strong>Capture</strong>Stall the recording queue ↘</a>
+            <a href="#systems" data-layer="raceLayer"
+              ><strong>Cloud saves</strong>Edit during a save ↘</a
+            >
+            <a href="#maintenance"><strong>Undo history</strong>Inspect the refactor ↘</a>
+          </nav>
+          <section id="platform" class="spread">
+            <small>01 / Product walkthroughs</small>
+            <h3>Inside the studio</h3>
+            <div class="triptych">
+              <button class="tour" data-tour="create" aria-haspopup="dialog">
+                <span class="art woodland" aria-hidden="true"
+                  ><span class="sheet editor">
+                    <span class="stripe"><b>Studio</b><i>03 tracks</i></span>
+                    <span class="miniWave" data-w="0"></span><span class="miniWave" data-w="1"></span
+                    ><span class="miniWave" data-w="2"></span> <span class="minihead"></span></span
+                  ><span class="bubble">✦ &nbsp; Clear Voice</span></span
+                >
+                <span class="tourTitle">Create <span>↗</span></span>
+                <span class="tourText"
+                  >Clean up a voice take, layer tracks and shape the volume of a single phrase.</span
+                >
+              </button>
+              <button class="tour" data-tour="review" aria-haspopup="dialog">
+                <span class="art amber" aria-hidden="true"
+                  ><span class="sheet comment"
+                    ><span class="stripe"><b>Field Notes Studio</b><i>v2</i></span>
+                    <span class="miniWave" data-w="3"></span>
+                    <span class="note"
+                      ><i>MF</i> <span><b>00:02.5</b> &nbsp; Let this breathe.</span></span
+                    > </span
+                  ><span class="bubble">✓ &nbsp; Revision saved</span></span
+                >
+                <span class="tourTitle">Collaborate <span>↗</span></span>
+                <span class="tourText"
+                  >Try a private review. Pin a note to the audio, then see the suggested edit as the
+                  creator.</span
+                >
+              </button>
+              <button class="tour" data-tour="publish" aria-haspopup="dialog">
+                <span class="art blue" aria-hidden="true"
+                  ><span class="sheet release"
+                    ><img src="landscape.svg" alt="" /><span
+                      ><i>FIELD NOTES</i><b>After dark</b><span class="miniWave" data-w="4"></span></span
+                  ></span>
+                  <span class="bubble"
+                    ><svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="3" cy="13" r="1" />
+                      <path d="M2 7a7 7 0 0 1 7 7M2 2a12 12 0 0 1 12 12" />
+                    </svg>
+                    RSS feed</span
+                  ></span
+                >
+                <span class="tourTitle">Publish <span>↗</span></span>
+                <span class="tourText"
+                  >Build a creator page, distribute a series via RSS and preview a subscriber-only
+                  offer.</span
+                >
+              </button>
+            </div>
+          </section>
+          <dialog id="gallery" aria-labelledby="galleryTitle">
+            <div class="band">
+              <strong id="galleryTitle"></strong
+              ><button id="closeTour" aria-label="Close screenshots">×</button>
+            </div>
+
+            <div id="reviewLab" hidden>
+              <div class="reviewHead">
+                <small>Private review · Local demo</small
+                ><button id="seeShots">View screenshots ↗</button>
+              </div>
+              <h4>Before sunrise</h4>
+              <small id="reviewState">Original narration</small>
+              <audio controls src="original.wav" preload="none" id="reviewClip"></audio>
+              <label for="stamp">Comment at <output id="timeLabel">2.50 s</output></label>
+              <input id="stamp" type="range" min="0" max="5.08" value="2.5" step=".01" />
+              <form id="reviewForm">
+                <label for="guestNote">Guest note</label>
+                <textarea id="guestNote" maxlength="250" required rows="2">
+Let this breathe. Can we leave more space before the last line?</textarea>
+                <button>Show creator view →</button>
+              </form>
+              <div id="creator" hidden>
+                <small>Creator view · Suggested punch-in</small>
+                <blockquote id="noteText"></blockquote>
+                <div class="rangeBar"><i id="focusRange"></i><b id="pin"></b></div>
+                <p id="rangeText"></p>
+                <button id="playRange">Play selection</button><button id="editNote">Edit note</button>
+              </div>
+              <p class="private">Your note stays in this window and clears when you close it.</p>
+            </div>
+            <div id="screens">
+              <div class="screen"><img id="screenShot" alt="" /></div>
+              <div class="galleryFoot">
+                <p id="galleryCopy" aria-live="polite"></p>
+                <div class="actions">
+                  <button id="prevShot" aria-label="Previous screenshot">←</button
+                  ><button id="nextShot" aria-label="Next screenshot">→</button>
+                </div>
+              </div>
+              <a id="large" target="_blank" rel="noopener">Full resolution ↗</a
+              ><button id="backDemo" hidden>Try the review</button>
+            </div>
+          </dialog>
+        </div>
+        <section id="systems">
+          <div class="book">
+            <small>02 / Interactive architecture</small>
+            <h3>Follow a recording through the system</h3>
+            <div class="layers" role="group" aria-label="Explore a system layer">
+              <button aria-pressed="true" aria-controls="audioLayer">Audio engine</button
+              ><button aria-pressed="false" aria-controls="storage">Recovery</button
+              ><button aria-pressed="false" aria-controls="versions">Sync</button
+              ><button aria-pressed="false" aria-controls="raceLayer">Save race</button
+              ><button aria-pressed="false" aria-controls="cloud">AWS</button>
+            </div>
+            <div id="cloud" class="layer" hidden>
+              <div class="lab">
+                <div class="routes" role="group" aria-label="Architecture scenario">
+                  <button aria-pressed="true">Audio request</button>
+                  <button aria-pressed="false">Deploy</button>
+                  <button aria-pressed="false">Failed release</button>
+                </div>
+                <div class="console">
+                  <div class="diagram">
+                    <small id="scope">Runtime / Single EC2 host</small>
+                    <svg
+                      id="network"
+                      viewBox="0 0 460 306"
+                      role="group"
+                      aria-label="TakeGrove architecture"
+                    ></svg>
+                  </div>
+                  <div class="inspector">
+                    <div aria-live="polite" aria-atomic="true">
+                      <small id="position"></small>
+                      <h4 id="event"></h4>
+                      <p id="explain"></p>
+                    </div>
+                    <div class="actions">
+                      <button id="run">Run flow</button>
+                      <button id="back" aria-label="Previous step">←</button>
+                      <button id="forward" aria-label="Next step">→</button>
+                    </div>
+                    <label class="rate"
+                      >Pace<select id="pace">
+                        <option value="1400">Quick</option>
+                        <option value="2800">Standard</option>
+                        <option value="4800">Read along</option>
+                      </select></label
+                    >
+                    <div id="timeline" role="group" aria-label="Jump to step"></div>
+                    <button id="breakRelease" hidden>Fail readiness check</button
+                    ><button id="skip" hidden>Jump to failure →</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="caption">
+                Simulation · Select a component to jump to its step, or choose Deploy and inject a failed
+                readiness check.
+              </p>
+            </div>
+            <div class="layer" id="audioLayer">
+              <div class="signalboard">
+                <div class="audioPath">
+                  <button id="toRecovery">Worklet → PCM queue → IndexedDB ↗</button
+                  ><span>↓ Source clips + edit decisions</span>
+                </div>
+                <div class="routesound">
+                  <span>Narration</span><span>Ambience</span>
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 22C60 22 45 50 100 50M0 78C60 78 45 50 100 50" />
+                  </svg>
+                  <b>Worker<br /><small>sumTracks</small></b
+                  ><i>→</i><b>Web Audio<br /><small>44.1 kHz</small></b>
+                </div>
+                <canvas id="scopeMix" aria-label="Output waveform and playback position"></canvas>
+                <div class="band">
+                  <button id="playHere" disabled>Play signal</button
+                  ><output aria-live="off" id="frameOut">Frame 0</output>
+                </div>
+              </div>
+              <div class="guide">
+                <small>Live · Studio mixer</small>
+                <h4>One clock for both tracks</h4>
+                <p>
+                  Separate players can drift. The worker reads each source at an integer frame offset and
+                  adds its contribution to a single output buffer. Web Audio plays that buffer on one
+                  clock.
+                </p>
+                <p id="mixState"></p>
+                <div class="actions">
+                  <button id="reviewMix" disabled>Review this mix</button>
+                  <button id="muteHere" aria-pressed="false">Mute voice</button
+                  ><a href="#engine">Edit the mix ↑</a>
+                </div>
+              </div>
+            </div>
+            <div class="layer" id="storage" hidden>
+              <div class="sandbox" id="capture">
+                <div class="band"><small>Capture pipeline</small><b id="recStatus">Ready</b></div>
+                <div id="signal" aria-hidden="true"></div>
+                <div class="meter">
+                  <span>Worklet</span
+                  ><progress aria-label="Captured seconds" max="10" value="0"></progress
+                  ><output>0 s</output>
+                </div>
+                <div class="meter">
+                  <span>IndexedDB</span
+                  ><progress aria-label="Committed seconds" max="10" value="0"></progress
+                  ><output>0 s</output>
+                </div>
+                <div class="controls">
+                  <button id="record">Record</button><button id="crash" disabled>Crash tab</button
+                  ><button id="quota" disabled>Fill storage</button><button id="clearRec">Reset</button>
+                </div>
+                <p class="readout" id="recNote" aria-live="polite">
+                  Ten seconds of simulated audio. No microphone needed.
+                </p>
+              </div>
+              <div class="guide">
+                <small>Simulation · Local storage</small>
+                <h4>What survives a closed tab?</h4>
+                <p>
+                  Press Record and interrupt the session. The worklet produces one packet per second. A
+                  simulated 250 ms write delay separates captured samples from committed audio.
+                </p>
+                <p>Try interrupting before the first transaction finishes.</p>
+              </div>
+            </div>
+            <div class="layer" id="raceLayer" hidden>
+              <div class="sandbox">
+                <label for="writer14">While the reply is delayed</label>
+                <select id="writer14">
+                  <option value="same">I edit again</option>
+                  <option value="other">Another tab edits</option>
+                  <option value="none">No further edits</option>
+                  <option value="new">A newer revision arrives</option>
+                </select>
+                <div class="raceGrid">
+                  <div>Local draft<strong id="draft14"></strong></div>
+                  <span id="arrow14">→</span>
+                  <div>Cloud<strong id="remote14"></strong></div>
+                </div>
+                <div class="controls">
+                  <button id="step14">Send edit A</button><button id="reset14">Reset</button>
+                </div>
+                <p class="readout" id="raceNote" aria-live="polite"></p>
+              </div>
+              <div class="guide">
+                <small>Simulation · d9f992f</small>
+                <h4>Which edit did the cloud save?</h4>
+                <p>
+                  A reply for A can arrive after you make edit B. Clearing the draft on every successful
+                  reply would discard B.
+                </p>
+                <p>
+                  TakeGrove compares the saved snapshot with the current draft in one IndexedDB
+                  transaction. A matching edit clears the draft. A later edit by the same writer keeps
+                  its changes and advances its base revision. Another writer or a different base leaves
+                  the draft untouched.
+                </p>
+              </div>
+            </div>
+            <div class="layer" id="versions" hidden>
+              <div class="sandbox" id="syncLab">
+                <label for="syncMode">Save contract</label
+                ><select id="syncMode">
+                  <option>Private sync · two devices</option>
+                  <option>Shared project · two editors</option>
+                </select>
+                <div class="peers">
+                  <div id="leftLabel">Client A<strong id="localRev"></strong></div>
+                  <span id="transfer">→</span>
+                  <div>Server<strong id="remoteRev"></strong></div>
+                </div>
+                <div id="history"></div>
+                <div class="controls">
+                  <button id="save">Save A</button><button id="drop">Drop A’s reply</button
+                  ><button id="race">Save B</button><button id="resetSync">Reset</button>
+                </div>
+                <p id="syncNote" class="readout" aria-live="polite"></p>
+              </div>
+              <div class="guide">
+                <small>Simulation · Revision control</small>
+                <h4>Did the server save my edit?</h4>
+                <p>
+                  Drop A’s reply, save from B, then retry A. The intervening write changes the outcome.
+                  Compare private sync with a shared workspace.
+                </p>
+                <p>Only private sync offers to keep both copies.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="book">
+          <section id="decisions" class="spread">
+            <small>03 / Engineering history</small>
+            <h3>How the studio evolved</h3>
+            <p class="arc">
+              December 2026 · Each new workflow changed what the system had to protect, from the last
+              second of a recording to a creator’s unpublished source audio.
+            </p>
+            <div class="history">
+              <div class="milestones" role="group" aria-label="System evolution">
+                <button aria-pressed="true"><code>01</code> Recorder</button
+                ><button aria-pressed="false"><code>02</code> Workspace</button
+                ><button aria-pressed="false"><code>03</code> Editor</button
+                ><button aria-pressed="false"><code>04</code> Studio</button
+                ><button aria-pressed="false"><code>05</code> Publishing</button>
+              </div>
+              <div class="milestone" aria-live="polite">
+                <article>
+                  <div class="caseArt green">
+                    <small>Unconfirmed packets</small>
+                    <div class="packets"><b>01</b><b>02</b><b>03</b><b>04</b></div>
+                    <strong>Capture stops at four</strong>
+                  </div>
+                  <div>
+                    <h4>When the disk falls behind</h4>
+                    <p>
+                      The first recorder saved audio in one-second packets. If storage stopped
+                      acknowledging writes, the microphone could keep producing data. A warning on the UI
+                      thread would arrive too late if that thread stalled too.
+                    </p>
+                    <p>
+                      I put the limit in the AudioWorklet. At four outstanding packets, capture stops,
+                      flushes the final samples and lets queued writes drain. A shorter take is
+                      preferable to an ever-growing queue.
+                    </p>
+                    <small
+                      >6–13 Dec · Recorder <code>0dff98d</code> → Backpressure
+                      <code>700ef3a</code></small
+                    >
+                    <details id="pressure">
+                      <summary>Trace the failure and inspect the fix</summary>
+                      <p>
+                        <b>Reproduce the stall.</b> The browser test installs a synthetic microphone and
+                        intercepts MessagePort traffic. It drops only the “committed” replies. Writes can
+                        succeed while the worklet sees a permanently stalled consumer.
+                      </p>
+                      <p>
+                        <b>Bound the producer.</b> Dropping packets would leave holes in the take.
+                        Waiting for a stop command from a blocked UI leaves the queue unbounded. Four
+                        one-second packets allow roughly four seconds of delay at startup and about 375
+                        KiB of mono PCM at 48 kHz, plus peaks and any partial flush. Four is a policy
+                        choice. A slower device could hit it during a temporary stall.
+                      </p>
+                      <div class="stallDemo">
+                        <button id="stall" type="button">Withhold replies</button
+                        ><output id="stallState" aria-live="polite"
+                          >Simulation · One packet per step</output
+                        >
+                      </div>
+                      <p>
+                        <b>Verify the outcome.</b> The regression checks for a storage warning, advancing
+                        playback and a duration of at least 4 s and under 4.1 s. Actual write failures
+                        can still lose uncommitted samples. The separate crash simulation explores that
+                        boundary.
+                      </p>
+                      <details>
+                        <summary>AudioWorklet · processor.ts · 700ef3a</summary>
+                        <pre tabindex="0"><code>class CaptureProcessor extends AudioWorkletProcessor {
+  // Bound the queue on the audio thread even if the UI thread stalls.
+  private pending = 0;
+  private bounded = false;
+  private stopped = false;
+  private active = true;
+  private frames = 0;
+  private meterFrames = 0;
+  private level = 0;
+  private encoder = new PCMEncoder(sampleRate, ({ pcm, peaks }) =&gt; {
+    if (this.bounded &amp;&amp; ++this.pending &gt;= 4) this.stopped = true;
+    this.port.postMessage({ type: &#x27;chunk&#x27;, pcm, peaks }, [pcm]);
+  });
+
+  private limit: number;
+  constructor(options?: { processorOptions?: { frames?: number; bounded?: boolean } }) {
+    super();
+    this.bounded = options?.processorOptions?.bounded === true;
+    this.limit = options?.processorOptions?.frames ?? sampleRate * 900;
+    this.port.onmessage = ({ data }) =&gt; {
+      if (data.type === &#x27;committed&#x27;) this.pending--;
+      if (data.type === &#x27;resume&#x27; &amp;&amp; !this.stopped) {
+        this.active = true;
+        this.port.postMessage({ type: &#x27;resumed&#x27; });
+      }
+      if (data.type === &#x27;pause&#x27; || data.type === &#x27;finish&#x27;) {
+        this.active = false;
+        this.encoder.flush();
+        this.port.postMessage({
+          type: data.type === &#x27;finish&#x27; ? &#x27;finished&#x27; : this.stopped ? &#x27;backpressure&#x27; : &#x27;paused&#x27;,
+          frames: this.frames,
+        });
+      }
+    };
+  }
+
+  process(inputs: Float32Array[][]) {
+    const channels = inputs[0];
+    if (!this.active || !channels?.[0]?.length) return true;
+    const remaining = this.limit - this.frames;
+    const count = Math.min(channels[0].length, remaining);
+    this.encoder.push(channels, count);
+    this.frames += count;
+    this.meterFrames += count;
+    for (let i = 0; i &lt; count; i++) this.level = Math.max(this.level, Math.abs(channels[0][i]));
+    if (this.meterFrames &gt;= sampleRate / 10) {
+      this.port.postMessage({ type: &#x27;meter&#x27;, frames: this.frames, level: this.level });
+      this.level = 0;
+      this.meterFrames = 0;
+    }
+    if (this.stopped) {
+      this.active = false;
+      this.encoder.flush();
+      this.port.postMessage({ type: &#x27;backpressure&#x27; });
+    } else if (this.frames &gt;= this.limit) {
+      this.active = false;
+      this.encoder.flush();
+      this.port.postMessage({ type: &#x27;limit&#x27;, frames: this.frames });
+    }
+    return true;
+  }
+}
+
+registerProcessor(&#x27;soundmark-capture&#x27;, CaptureProcessor);</code></pre>
+                      </details>
+                    </details>
+                  </div>
+                </article>
+                <article hidden>
+                  <div class="caseArt sky">
+                    <small>Project access</small>
+                    <div class="packets"><b>Owner</b><b>Editor</b></div>
+                    <strong>One revision wins</strong>
+                  </div>
+                  <div>
+                    <h4>When two editors save</h4>
+                    <p>
+                      A local draft had one writer. Shared projects needed two independent checks. Can
+                      this editor still access the project? Did another editor save a newer revision?
+                    </p>
+                    <p>
+                      The server rejects a stale save with a conflict. Removing the project from the
+                      workspace also ends the editor’s access, even if their tab is still open.
+                    </p>
+                    <small>13 Dec · Workspace access <code>77ac181</code></small>
+                    <details>
+                      <summary>Inspect the integration test</summary>
+                      <pre>
+await save().expect(200);
+await save().expect(409);
+await assign(false, 2);
+await editor.get(path).expect(404);</pre>
+                      <p>
+                        The same save cannot overwrite a newer revision. The final read checks access
+                        after unsharing.
+                      </p>
+                    </details>
+                  </div>
+                </article>
+                <article hidden>
+                  <div class="caseArt peach">
+                    <small>Source audio · unchanged</small>
+                    <div class="edits"><span>Voice</span><del>um</del><span>Take 2</span></div>
+                    <strong>Cut by word</strong>
+                  </div>
+                  <div>
+                    <h4>Cut words without rewriting the take</h4>
+                    <p>
+                      Deleting a word shifts every later timestamp. I kept the original transcript and
+                      source clips so restoring a sentence could rebuild the edit from its original
+                      coordinates. Short fades soften the joins.
+                    </p>
+                    <p>
+                      Crossfades and editable volume curves came next. When I added stereo and pan, I
+                      kept a fast path for mono clips at constant gain.
+                    </p>
+                    <small
+                      >27 Dec · Word cuts <code>9545c0f</code> · Crossfades <code>15b5d65</code> ·
+                      Automation <code>6df89c5</code> · Stereo <code>a3516a9</code></small
+                    >
+                    <details>
+                      <summary>Export regression · The selection that disappeared</summary>
+                      <p>
+                        Switching to Full mix cleared the editor’s selection. Switching back could create
+                        a default three-second range instead of the precise cut the creator had chosen.
+                      </p>
+                      <p>
+                        I saved the start and end frames before lifting the playback bounds and cleared
+                        them when the project or tool changed. The regression test checks the selected
+                        WAV against the full mix, then switches back and compares the two selected files
+                        byte for byte.
+                      </p>
+                      <small>Selection fix and regression test <code>1e53468</code></small>
+                      <pre>expect((await download()).equals(selected)).toBe(true);</pre>
+                    </details>
+                  </div>
+                </article>
+                <article hidden>
+                  <div class="caseArt green">
+                    <small>Initial JavaScript transfer</small>
+                    <div class="bars"><span>324,267 B</span><span>285,609 B</span></div>
+                    <strong>11.9% less upfront</strong>
+                  </div>
+                  <div>
+                    <h4>Keep the recorder light</h4>
+                    <p>
+                      The multitrack workspace had grown to handle stereo, crossfades and automation.
+                      Even people recording a single take loaded that code before they used it. I
+                      deferred that code until the editor opens. The initial JavaScript transfer fell by
+                      38,658 bytes in the recorded local Chromium comparison.
+                    </p>
+                    <p>
+                      Opening Studio Tools brought the cumulative total to 327,634 bytes. This saves work
+                      for people who never edit and shifts the cost for everyone else.
+                    </p>
+                    <small
+                      >27 Dec · Load on demand <code>99989d4</code> · Preview profile
+                      <code>b394250</code></small
+                    >
+                  </div>
+                </article>
+                <article hidden>
+                  <div class="caseArt peach">
+                    <small>Publication boundary</small>
+                    <div class="permissions"><span>Mix ✓</span><span>Original · private</span></div>
+                    <strong>Separate consent</strong>
+                  </div>
+                  <div>
+                    <h4>Publishing a mix doesn’t publish the source</h4>
+                    <p>
+                      A creator might remove a name or a private conversation before publishing. A
+                      before-and-after player could expose that material again.
+                    </p>
+                    <p>
+                      I made original audio a separate, revocable opt-in. That adds a publishing step,
+                      but lets creators share the finished edit without automatically disclosing the
+                      source. Revocation cannot recall downloaded copies.
+                    </p>
+                    <small
+                      >Private reviews <code>72139af</code> → 29 Dec · Comparison consent
+                      <code>cfa8cbc</code></small
+                    >
+                  </div>
+                </article>
+              </div>
+            </div>
+            <details class="appendix" id="maintenance">
+              <summary>12 Dec · Why dragging a slider should take one undo step</summary>
+              <p>
+                Every drag generates many changes. Saving each value separately would force a creator to
+                retrace the drag one step at a time. In <code>ac5c08b</code> I extracted playback,
+                shortcuts and project history from Editor.tsx into separate hooks.
+              </p>
+              <p>
+                The existing behavior moved with the refactor. The history hook grouped consecutive edits
+                to the same field less than 600 ms apart. A different field or a timeline edit ended the
+                group. It kept up to 100 undo entries and discarded redo after a new change.
+              </p>
+              <p>
+                <b>What I’d change today.</b> Two intentional edits made quickly can merge. I’d use
+                pointer release as a boundary for drags and keep the timeout for repeated keyboard
+                adjustments. I’d test both against undo, redo and a new edit after undo.
+              </p>
+              <details>
+                <summary>Historical implementation · useProjectHistory.ts</summary>
+                <pre tabindex="0"><code>  const past = useRef&lt;Project[]&gt;([]),
+    future = useRef&lt;Project[]&gt;([]);
+  const group = useRef&lt;{ key: string; time: number } | undefined&gt;(undefined);
+  function change(next: Effects, field?: string) {
+    const now = performance.now();
+    const merge = field &amp;&amp; group.current?.key === field &amp;&amp; now - group.current.time &lt; 600;
+    if (!merge) past.current = [...past.current.slice(-99), project];
+    future.current = [];
+    group.current = field ? { key: field, time: now } : undefined;
+    persist({ ...project, effects: next });
+  }
+  function apply(next: Project, at = 0, record = true) {
+    if (record) {
+      past.current = [...past.current.slice(-99), project];
+      future.current = [];
+    }
+    select(Math.min(at, lengthOf(next.clips)));
+    group.current = undefined;
+    persist(record &amp;&amp; next !== initial ? { ...next, effects: project.effects } : next);
+  }
+  function persist(next: Project) {
+    setProject(next);
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+      setSaved(true);
+    } catch {
+      setSaved(false);
+    }
+  }
+  function historyStep(redo: boolean) {
+    const next = (redo ? future : past).current.pop();
+    if (!next) return;
+    (redo ? past : future).current.push(project);
+    apply(next, 0, false);
+  }</code></pre>
+              </details>
+            </details>
+            <div class="decisions">
+              <article>
+                <b>01 &nbsp; / &nbsp; Capture</b>
+                <h4>Storage for recoverability</h4>
+                <p>
+                  A partial compressed file can be unplayable. I store 16-bit PCM and waveform data in
+                  one IndexedDB transaction per packet. That costs 96 kB per second at 48 kHz mono, but
+                  every committed prefix can become a WAV.
+                </p>
+                <button data-layer="storage">Interrupt a recording →</button>
+              </article>
+              <article>
+                <b>02 &nbsp; / &nbsp; Sync</b>
+                <h4>Remember the last write</h4>
+                <p>
+                  Private sync stores the latest operation ID alongside the revision. An immediate retry
+                  can recover a lost reply without another write. Once a newer save replaces that ID, the
+                  older device has to resolve a conflict.
+                </p>
+                <button data-layer="versions">Race two saves →</button>
+              </article>
+              <article>
+                <b>03 &nbsp; / &nbsp; Deployment</b>
+                <h4>Keep a rollback path open</h4>
+                <p>
+                  I chose one EC2 host to keep pilot costs low. The previous API container can restart
+                  after a bad release, but migrations run first. Both versions must read the updated
+                  schema. Losing the host still takes the service offline.
+                </p>
+                <button data-layer="cloud">Fail a release →</button>
+              </article>
+            </div>
+          </section>
+          <section id="evidence">
+            <small>04 / Implementation &amp; evidence</small>
+            <h3>What I verified</h3>
+            <p class="matrixIntro">
+              I ran the web suite and 14 selected integration tests from a Git snapshot at
+              <code>be8a896</code> with an isolated PostgreSQL database. Historical browser checks and
+              production QA used separate builds and test accounts.
+            </p>
+            <div class="matrix">
+              <div>
+                <b>Web suite</b><span>216 tests · 65 files</span>
+                <p>
+                  Vitest covered word cuts, gain automation and sync. Browser end-to-end tests run
+                  separately.
+                </p>
+              </div>
+              <div>
+                <b>Capture</b><span>3 Chrome sessions</span>
+                <p>After tab closure, each WAV matched the PCM committed before closing.</p>
+              </div>
+              <div>
+                <b>Sync &amp; projects</b><span>8 integration tests</span>
+                <p>Stale revisions, account isolation, history limits, quotas and test subscriptions.</p>
+              </div>
+              <div>
+                <b>Collaboration</b><span>5 integration tests</span>
+                <p>Editor permissions, guest review expiry and revocation after replacement.</p>
+              </div>
+              <div>
+                <b>Recovery</b><span>1 restore rehearsal</span>
+                <p>Fresh logins, restored media, editable projects and restricted capsule access.</p>
+              </div>
+              <div>
+                <b>Publishing</b><span>Production QA · 2370c52</span>
+                <p>A guest left a timestamped note. Revoking the link blocked further access.</p>
+              </div>
+            </div>
+            <p class="footnote">
+              These checks measure correctness. The next pilot question is whether a creator who receives
+              a note returns to publish a revision. I’d validate that workflow before expanding paid
+              memberships.
+            </p>
+            <details class="appendix">
+              <summary>Implementation · Audio, storage and sync</summary>
+              <h4>Inside the mixer · TypeScript and signal path</h4>
+              <details>
+                <summary>Full mixing loop · tracks.ts · 471e500</summary>
+                <pre
+                  tabindex="0"
+                ><code>// Keep the center at unity so adding a panned track never attenuates other lanes.
+// Mono pans from speaker to speaker. Stereo balance attenuates the opposite side.
+export function sumTracks(output: Float32Array, tracks: Track[], right?: Float32Array) {
+  const solo = tracks.some((t) =&gt; t.solo);
+  for (const track of tracks) {
+    if (track.muted || (solo &amp;&amp; !track.solo)) continue;
+    let frame = track.offset;
+    const scale = track.volume / (100 * 32768);
+    const pan = Math.max(-1, Math.min(1, (track.pan ?? 0) / 100));
+    const leftGain = scale * (1 - Math.max(0, pan));
+    const rightGain = scale * (1 + Math.min(0, pan));
+    for (const clip of track.clips) {
+      const { start, end, take, fadeIn, fadeOut } = clip;
+      const source = take ?? track.pcm;
+      if (right) {
+        // Punch-ins are mono unless this clip represents a stereo crossfade.
+        const side = take ? clip.sideTake : track.side;
+        const fixed = !fadeIn &amp;&amp; !fadeOut &amp;&amp; !clip.curve;
+        for (let i = start; i &lt; end; i++, frame++) {
+          const mid = source[i];
+          const difference = side?.[i] ?? 0;
+          const gain = fixed ? 1 : clipGain(clip, i);
+          output[frame] += (mid + difference) * leftGain * gain;
+          right[frame] += (mid - difference) * rightGain * gain;
+        }
+        continue;
+      }
+      if (!fadeIn &amp;&amp; !fadeOut &amp;&amp; !clip.curve) {
+        for (let i = start; i &lt; end; i++) output[frame++] += source[i] * scale;
+        continue;
+      }
+      for (let i = start; i &lt; end; i++) {
+        const gain = clipGain(clip, i);
+        output[frame++] += source[i] * scale * gain;
+      }
+    }
+  }
+}</code></pre>
+              </details>
+              <div class="pipeline">
+                <span>Source PCM</span> → <span>Clip boundaries</span> → <span>Gain &amp; fades</span> →
+                <span>Float32 mix</span> → <span>Web Audio</span>
+              </div>
+              <p>
+                Two independently started players can drift. Summing samples at integer frame offsets
+                makes alignment part of the data. The branch below handles mono clips without fades. A
+                punch-in can supply its own samples over an interval while leaving the original
+                untouched.
+              </p>
+              <figure class="source">
+                <figcaption>tracks.ts · L104–107 · 471e500</figcaption>
+                <pre tabindex="0"><code>if (!fadeIn &amp;&amp; !fadeOut &amp;&amp; !clip.curve) {
+  for (let i = start; i &lt; end; i++) output[frame++] += source[i] * scale;
+  continue;
+}</code></pre>
+              </figure>
+              <p>
+                Studio supports up to 12 tracks. The mixer evolved from clip crossfades to gain
+                automation and stereo pan. Keeping the simple mono path avoids recalculating a gain
+                envelope for every sample when the gain is constant.
+              </p>
+              <p>
+                Here I decode the sample files to 44.1 kHz, then reuse the same frame summation and clip
+                gain functions as Studio. The demo has its own playback controls and omits Studio’s
+                effects rack. Mixing in a Web Worker keeps computation off the UI thread, but buffers
+                still cost memory.
+              </p>
+              <figure class="source">
+                <figcaption>rack.worker.ts · L3–10 · 471e500</figcaption>
+                <pre tabindex="0"><code>self.onmessage = async ({ data }) =&gt; {
+  try {
+    const output = await renderChannels(data.project, data.pcm, data.rate);
+    self.postMessage({ output }, { transfer: output.map((channel) =&gt; channel.buffer) });
+  } catch (e) {
+    self.postMessage({ error: e instanceof Error ? e.message : &#x27;Processing failed.&#x27; });
+  }
+};</code></pre>
+              </figure>
+              <h4>Why the order of checks matters</h4>
+              <p>
+                Private sync locks the owner’s row, checks the latest operation ID, then compares
+                revisions. This recognizes the last write without keeping an unbounded history of
+                requests. A later write replaces the ID. A stale device must then resolve the conflict,
+                even if its first save succeeded.
+              </p>
+              <figure class="source">
+                <figcaption>repository.ts · L31–46 · 471e500</figcaption>
+                <pre tabindex="0"><code>if (current?.operation === operation) {
+  await client.query(&#x27;COMMIT&#x27;);
+  return {
+    id,
+    operation,
+    revision: current.revision,
+    metadata: current.metadata,
+    updatedAt: current.updatedAt,
+  };
+}
+if ((current?.revision ?? 0) !== revision)
+  throw new HttpError(
+    409,
+    &#x27;SYNC_CONFLICT&#x27;,
+    &#x27;Another device saved changes. Review both versions.&#x27;,
+  );</code></pre>
+              </figure>
+              <p>
+                Private “Keep both” preserves the local edit separately and downloads the remote copy.
+                Shared project updates reject stale revisions with HTTP 409. Editors can export their mix
+                before reopening. There is no automatic merge.
+              </p>
+              <figure class="source">
+                <figcaption>controller.ts · L70–76 · 471e500</figcaption>
+                <pre tabindex="0"><code>if (!result.rowCount)
+  throw new HttpError(
+    409,
+    &#x27;CONFLICT&#x27;,
+    &#x27;This project changed or was deleted. Your changes were not uploaded. Export your mix before reopening.&#x27;,
+  );
+res.json(result.rows[0]);</code></pre>
+              </figure>
+              <div class="links">
+                <a href="dashboard.jpg">Dashboard ↗</a><a href="workspaces.jpg">Shared workspaces ↗</a>
+              </div>
+            </details>
+            <details class="appendix">
+              <summary>Verification · Experiments and benchmarks</summary>
+              <h4>Studio performance records</h4>
+              <p>
+                Revision <code>99989d4</code> recorded initial Next.js JavaScript transfers on the home,
+                voice recorder and Studio routes at 390 × 844 with a local production build, stubbed
+                account requests and service workers disabled. The follow-up
+                <code>b394250</code> measured 30 noise removal previews after five warm-ups. Median wall
+                time was 215 ms and p95 was 218 ms, including automation. Long sessions and physical
+                phones need separate profiling.
+              </p>
+              <h4>Verified experiment · Three interrupted sessions</h4>
+              <p>
+                I fed a synthetic 220 Hz signal through TakeGrove’s recorder in three fresh Chrome 159
+                contexts. Before closing each tab, I read the committed PCM. I reopened the library and
+                compared the exported WAV payload with those bytes using SHA-256.
+              </p>
+              <div class="metrics">
+                <div><b>2 s</b>192,000 bytes matched</div>
+                <div><b>3 s</b>288,000 bytes matched</div>
+                <div><b>4 s</b>384,000 bytes matched</div>
+              </div>
+              <p>
+                The recovered payload length matched in all three trials and each file contained signal.
+                This tests closing a tab on one local build. Process crashes, power loss, browser
+                eviction and other browser engines remain unverified here.
+              </p>
+              <figure class="source">
+                <figcaption>recordings.ts · L116–117 · 471e500</figcaption>
+                <pre
+                  tabindex="0"
+                ><code>tx.objectStore(&#x27;chunks&#x27;).add({ recordingId: id, index, pcm, frames } satisfies AudioChunk);
+records.put(updated);</code></pre>
+              </figure>
+              <p>
+                Both writes share one transaction. The controller waits for completion before advancing
+                the saved position. A worklet packet or queued write can still be lost.
+              </p>
+              <h4>Local test results and limitations</h4>
+              <p>
+                I ran the following checks on a development machine. I would measure cold reads, varied
+                files, error rates and saturation under realistic traffic before setting a capacity
+                target.
+              </p>
+              <p>
+                I used TakeGrove’s WAV builder in Node 26 with 60 one-second chunks of mono 48 kHz PCM.
+                Every complete prefix matched byte for byte. Omitting each chunk in turn triggered 60
+                validation errors. Assembling and reading the 60-second Blob took 1.21 ms at the median
+                and 2.99 ms at p95 over 100 runs after 10 warm-ups. This excludes IndexedDB and disk I/O.
+              </p>
+              <p>
+                Using Supertest, Express and local PostgreSQL, I verified authenticated reads of the same
+                first 64 KiB of one WAV. After 10 warm-ups, 100 sequential requests measured 1.73 ms
+                median and 2.44 ms p95. In 100 batches of eight parallel reads, median latency was 4.82
+                ms and p95 was 8.16 ms. These loopback reads exclude TLS and the public network. Eight is
+                a test load, not a capacity limit.
+              </p>
+              <p>
+                The restore test created synthetic data, dumped and restored a PostgreSQL schema and
+                media, then verified fresh logins, exact audio and project bytes, a project revision and
+                capsule access. The 1.52 seconds cover one local test case, including setup and
+                verification. A host rebuild and production data transfer would add time.
+              </p>
+              <p>
+                The recovery checks test different things. WAV prefix tests start with valid bytes in
+                memory. The interrupted-session tests above exercise actual browser storage. The database
+                rehearsal covers a synthetic server backup.
+              </p>
+              <h4>Estimate memory and benchmark this browser</h4>
+              <div class="pair budget">
+                <div>
+                  <details>
+                    <summary>Portfolio demo · Worker queue experiment</summary>
+                    <p>
+                      The demo used to discard stale results after the worker had already mixed them. I
+                      changed the queue to hold one running job and only the latest pending update. I
+                      also stopped redrawing unchanged source waveforms.
+                    </p>
+                    <div class="metrics">
+                      <div><b>80 → 2</b>Worker jobs per burst</div>
+                      <div><b>62.1 → 4.2 ms</b>Median time to the final meter update</div>
+                    </div>
+                    <p>
+                      I dispatched 80 synchronous gain changes on the same 5.09-second sample in local
+                      Chrome 159. Each version ran three warm-ups and ten timed bursts. This stresses the
+                      portfolio demo’s queue. It does not predict device audio latency or Studio
+                      performance.
+                    </p>
+                  </details>
+                  <h4>How expensive is one more track?</h4>
+                  <p>
+                    Mixing all tracks in memory makes previewing straightforward. Memory grows with both
+                    duration and track count. This estimate counts mono 48 kHz source samples and one
+                    decoded Float32 buffer per track. Effects, copies and the output mix add to peak
+                    usage. Twelve ten-minute tracks need 1.29 GiB for decoded audio alone. Before raising
+                    the limit I’d measure windowed decoding during playback as well as export.
+                  </p>
+                </div>
+                <div class="sandbox">
+                  <label for="tracks">Tracks <output id="trackCount"></output></label
+                  ><input type="range" id="tracks" min="1" max="12" value="3" />
+                  <label for="minutes">Minutes per track <output id="length"></output></label
+                  ><input type="range" id="minutes" min="1" max="15" value="5" />
+                  <div class="band"><span>PCM16 storage</span><b id="pcm"></b></div>
+                  <div class="band"><span>Decoded buffers</span><b id="float"></b></div>
+                  <div class="controls"><button id="render" disabled>Benchmark a 5 s mix</button></div>
+                  <p id="renderNote" aria-live="polite" class="readout">
+                    Run Studio’s sumTracks in a worker with five seconds of the demo audio at 44.1 kHz.
+                    Compare constant gain with a three-point volume curve on every track. The duration
+                    slider affects memory estimates only.
+                  </p>
+                </div>
+              </div>
+            </details>
+            <details class="appendix">
+              <summary>Operations · Rollbacks, access and scaling</summary>
+              <h4>Release script · API rollback</h4>
+              <figure class="source">
+                <figcaption>release.sh · L198–200 · 471e500</figcaption>
+                <pre tabindex="0"><code>docker rm -f api || true
+docker rename previous api &amp;&amp; docker start api
+exit 1</code></pre>
+              </figure>
+              <p>
+                The unauthenticated probe should return 401. That tests the HTTP boundary. The release
+                also requires an internal readiness check before Caddy switches web traffic. The rollback
+                excerpt assumes a previous API container exists. A first deployment needs operator
+                intervention if startup fails.
+              </p>
+              <h4>Other incidents · Storage, availability and access</h4>
+              <p>
+                Simulation · These are operator decisions, not automated recovery guarantees. Daily
+                snapshots retain seven recovery points. Losing the host can lose writes since the last
+                usable backup. Restore the database and recordings together and verify them before
+                switching traffic.
+              </p>
+              <div class="sandbox">
+                <div class="band"><small>Incident simulator</small><b id="health">Healthy</b></div>
+                <label for="incident">Failure to inject</label>
+                <select id="incident">
+                  <option>Recording disk fills</option>
+                  <option>EC2 host goes offline</option>
+                  <option>Subscription expires</option>
+                  <option>Duplicate webhook arrives</option>
+                </select>
+                <div id="services"></div>
+                <div class="controls">
+                  <button id="inject">Inject failure</button><button id="resetOps">Reset</button>
+                </div>
+                <p class="readout" id="opsNote" aria-live="polite"></p>
+              </div>
+              <p>
+                CloudWatch alarms cover disk pressure and failed probes. The API checks recording storage
+                every minute. The membership drills model sandbox access and duplicate Stripe events.
+              </p>
+              <h4>Publishing · Public RSS and subscriber access</h4>
+              <p>
+                A podcast app can retain a downloaded public episode. For protected audio the backend
+                serves a separate preview and checks entitlement for the full file. These two public
+                samples illustrate the difference. Paid checkout remains disabled.
+              </p>
+              <div class="listen">
+                <label>Public episode<audio controls preload="none" src="night.wav"></audio></label
+                ><label>Preview<audio controls preload="none" src="night-preview.wav"></audio></label>
+              </div>
+              <div class="links">
+                <a href="profile.jpg">Creator profile ↗</a><a href="rss.jpg">RSS feed ↗</a
+                ><a href="offer.jpg">Membership demo ↗</a>
+              </div>
+              <p>
+                In a documented production QA run on release 2370c52, a test account uploaded a sample, a
+                guest left timestamped feedback and the revoked review link stopped working. I still need
+                pilot data to assess how often creators return for another project.
+              </p>
+              <h4>Proposed migration order and decision points</h4>
+              <p>
+                The pilot targets $30 per month. A stop action at $25.50 of reported spend can interrupt
+                service, and billing data lags. Before promising paid availability, I’d replace this
+                shutdown policy with a funded service target and escalation plan.
+              </p>
+              <ol class="roadmap">
+                <li>
+                  <b>Measure first.</b> Track playback startup, error rates, restore time and spend.
+                  Verify demand with repeat edits and guest feedback. An isolated benchmark cannot
+                  justify a migration.
+                </li>
+                <li>
+                  <b>Protect recovery.</b> Rehearse consistent restores at realistic size. If the loss
+                  window is unacceptable, increase backup frequency. More copies cost storage and
+                  verification time.
+                </li>
+                <li>
+                  <b>Remove host affinity.</b> Before adding API hosts, move media to S3 with verified
+                  backfill and a rollback window. Budget for requests and transfer.
+                </li>
+                <li>
+                  <b>Separate PostgreSQL.</b> If recovery targets require it, pay for managed failover
+                  with Multi-AZ RDS and configure point-in-time recovery. Test application reconnects.
+                </li>
+                <li>
+                  <b>Add redundancy.</b> If downtime exceeds the target, run stateless ECS tasks across
+                  zones behind a load balancer. The extra baseline cost only buys availability once state
+                  is external.
+                </li>
+                <li>
+                  <b>Optimize measured hot paths.</b> Consider CloudFront for slow public playback or SQS
+                  for expensive background jobs. Each adds a new failure mode, from stale caches to
+                  duplicate delivery.
+                </li>
+              </ol>
+            </details>
+            <div class="end">
+              <a href="#takegrove">Back to project ↑</a
+              ><a href="mailto:andyalam9@gmail.com">Email Andy ↗</a>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="./contour.js"></script>
+    <script src="./mixer.js"></script>
+
+    <script src="./windowed.js?v=17"></script>
+    <script src="./cases.js?v=17"></script>
+    <script src="./feed.js"></script>
+    <script src="./legacy.js"></script>
+    <script src="./export-ui.js?v=17"></script>
+    <script src="./story.js?v=17"></script>
+    <script src="./architecture.js?v=17"></script>
+    <script src="./labs.js?v=17"></script>
+    <script src="./journey.js"></script>
+    <script src="./showcase.js?v=17"></script>
+  </body>
 </html>
